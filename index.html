@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>校園手繪地圖導覽</title>
     <style>
         * {
@@ -11,27 +11,60 @@
             padding: 0;
         }
 
-        body {
+        html, body {
+            width: 100%;
+            height: 100%;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: #1e1e1e;
+            overflow: hidden;
+        }
+
+        /* 最外層舞台容器：負責在手機直向時自動轉為橫屏 */
+        #app-stage {
+            width: 100vw;
+            height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
+            position: relative;
             overflow: hidden;
+        }
+
+        /* 手機直向（Portrait）打開時，強制旋轉 90 度模擬橫屏 */
+        @media screen and (max-width: 900px) and (orientation: portrait) {
+            #app-stage {
+                width: 100vh;
+                height: 100vw;
+                transform: rotate(90deg);
+                transform-origin: top left;
+                position: fixed;
+                top: 0;
+                left: 100vw;
+            }
         }
 
         /* 全螢幕/大圖地圖容器 */
         .map-wrapper {
             position: relative;
-            width: 100vw;
+            width: 100%;
             max-width: 1000px;
+            max-height: 100%;
             aspect-ratio: 4 / 3;
             margin: auto;
             box-shadow: 0 10px 30px rgba(5, 5, 5, 0.778);
             border-radius: 12px;
             overflow: hidden;
             background-color: rgb(247, 240, 212);
+        }
+
+        /* 橫屏狀態下讓地圖自適應螢幕高度與寬度，不超出邊界 */
+        @media screen and (max-width: 900px) {
+            .map-wrapper {
+                width: auto;
+                height: 100%;
+                max-width: 100%;
+                border-radius: 0;
+            }
         }
 
         /* 背景地圖圖片 */
@@ -45,42 +78,38 @@
         /* 地圖點擊熱點 (Hotspots) */
         .hotspot {
             position: absolute;
-            background-color: rgba(250, 250, 251, 0);
-            border: 2px dashed #ffffff00;
-            border-radius: 8px;
+            background-color: transparent;
+            border: 2px solid transparent;
+            border-radius: 10px;
             cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: #003366;
-            font-weight: bold;
-            font-size: 0.85rem;
-            text-shadow: 0 0 3px #ffffff8d;
+            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .hotspot:hover {
-            background-color: rgba(246, 248, 249, 0.364);
-            border-style: solid;
+        .hotspot:hover,
+        .hotspot:active {
+            background-color: rgba(255, 255, 255, 0.36);
+            border-color: #ffffff;
             transform: scale(1.03);
+            z-index: 5;
         }
 
         /* 各建築物位置與大小設定 */
-        #spot-zonghe { top: 24%; left: 18%; width: 27%; height: 17%; }
+        #spot-zonghe  { top: 24%; left: 18%; width: 27%; height: 17%; }
         #spot-science { top: 44%; left: 18%; width: 19%; height: 10%; }
-        #spot-pond    { top: 54%; left: 15%; width: 11%;  height: 6%; }
+        #spot-pond    { top: 54%; left: 15%; width: 11%; height: 6%;  }
         #spot-ziyuan  { top: 60%; left: 10%; width: 25%; height: 14%; }
         #spot-zhengyi { top: 56%; left: 36%; width: 51%; height: 13%; }
         #spot-jinde   { top: 24%; left: 84%; width: 12%; height: 33%; }
         #spot-field   { top: 28%; left: 48%; width: 37%; height: 28%; }
-        #spot-houzong { top: 25%; left: 10%; width: 6%; height: 35%; }
+        #spot-houzong { top: 25%; left: 10%; width: 6%;  height: 35%; }
 
-        /* 彈出視窗 Modal */
+        /* 第一層彈出視窗 Modal */
         .modal {
             display: none;
-            position: fixed;
+            position: absolute;
             top: 0; left: 0;
-            width:100%; height: 100%;
+            width: 100%; height: 100%;
             background-color: rgba(0, 0, 0, 0.65);
             z-index: 1000;
             justify-content: center;
@@ -89,17 +118,19 @@
 
         .modal-content {
             background-color: rgb(255, 255, 255);
-            padding: 25px;
-            border-radius: 12px;
-            max-width: 520px;
-            width: 92%;
-            max-height: 90vh;
+            padding: 28px;
+            border-radius: 14px;
+            max-width: 680px;
+            width: 90%;
+            height: 320px;
+            max-height: 88%;
             overflow-y: auto;
             position: relative;
             animation: popup 0.25s ease;
             box-shadow: 0 10px 25px rgba(0,0,0,0.3);
             display: flex;
             flex-direction: column;
+            justify-content: space-between;
         }
 
         @keyframes popup {
@@ -109,32 +140,37 @@
 
         .close-btn {
             position: absolute;
-            top: 12px;
-            right: 18px;
-            font-size: 26px;
+            top: 14px;
+            right: 20px;
+            font-size: 28px;
             font-weight: bold;
             color: #888;
             cursor: pointer;
             z-index: 10;
+            line-height: 1;
         }
 
-        /* 建築物介紹區塊 (置頂與中間) */
+        .close-btn:hover {
+            color: #222;
+        }
+
+        /* 建築物介紹區塊 */
         .info-section {
             display: flex;
             flex-direction: column;
             gap: 8px;
-            margin-bottom: 20px;
+            margin-bottom: 12px;
         }
 
         .modal-title {
             color: #000000;
-            font-size: 1.4rem;
+            font-size: 1.45rem;
         }
 
         .modal-body {
             line-height: 1.6;
             color: #444;
-            font-size: 0.95rem;
+            font-size: 0.98rem;
         }
 
         .tag {
@@ -142,156 +178,290 @@
             align-self: flex-start;
             background-color: #fef3e0;
             color: #8a5a00;
-            padding: 2px 8px;
+            padding: 3px 10px;
             border-radius: 10px;
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             font-weight: bold;
         }
 
-        /* 最下方：5張圓形圖片 + 文字說明容器 */
+        /* 圓形圖片容器 */
         .circle-gallery-container {
             display: flex;
-            justify-content: space-between;
+            justify-content: space-around;
             align-items: flex-start;
-            gap: 6px;
-            padding-top: 15px;
+            flex-wrap: nowrap;
+            gap: 10px;
+            padding-top: 14px;
             border-top: 1px solid #eee;
+            overflow-x: auto;
         }
 
-        /* 單個圖文組合項 */
         .circle-item {
             display: flex;
             flex-direction: column;
             align-items: center;
-            width: 18%; /* 5個剛好均分橫排 */
+            flex: 1 1 0;
+            min-width: 0;
             cursor: pointer;
         }
 
-        /* 圓形圖片樣式 */
         .circle-img {
-            width: 52px;
-            height: 52px;
+            width: 72px;
+            height: 72px;
             border-radius: 50%;
             object-fit: cover;
             border: 3px solid transparent;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
             transition: all 0.2s ease;
             background-color: #f0f0f0;
+            flex-shrink: 0;
         }
 
         .circle-item:hover .circle-img {
             transform: scale(1.08);
         }
 
-        /* 被選中的圓形圖片高亮 */
         .circle-item.active .circle-img {
             border-color: #000000;
-            box-shadow: 0 0 8px rgba(0, 51, 102, 0);
             transform: scale(1.08);
         }
 
-        /* 圖片下方的文字說明 */
         .circle-label {
-            margin-top: 6px;
-            font-size: 0.75rem;
-            color: #666;
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: #555;
             text-align: center;
-            line-height: 1.2;
-            word-break: break-all;
+            line-height: 1.25;
+            word-break: break-word;
         }
 
         .circle-item.active .circle-label {
             color: #000000;
             font-weight: bold;
         }
+
+        /* 第二層彈出視窗：寬度與高度與第一層完全一致 */
+        .detail-modal {
+            display: none;
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.55);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .detail-modal-content {
+            background-color: #ffffff;
+            max-width: 680px;
+            width: 90%;
+            height: 320px;
+            max-height: 88%;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            position: relative;
+            display: flex;
+            flex-direction: row;
+            overflow: hidden;
+            animation: popup 0.25s ease;
+        }
+
+        /* 左側實體圖片區塊 */
+        .detail-left {
+            width: 50%;
+            height: 100%;
+            background-color: #eaeaea;
+            flex-shrink: 0;
+        }
+
+        .detail-left img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* 右側文字介紹區塊 */
+        .detail-right {
+            width: 50%;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            overflow-y: auto;
+        }
+
+        .detail-title {
+            font-size: 1.45rem;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 12px;
+            padding-right: 24px;
+        }
+
+        .detail-desc {
+            font-size: 0.98rem;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        /* 手機橫屏（高度較矮）時的彈窗自適應微調 */
+        @media screen and (max-width: 900px) {
+            .modal-content,
+            .detail-modal-content {
+                height: 240px;
+            }
+            .modal-content {
+                padding: 16px 20px;
+            }
+            .info-section {
+                margin-bottom: 8px;
+                gap: 4px;
+            }
+            .modal-title {
+                font-size: 1.2rem;
+            }
+            .modal-body {
+                font-size: 0.88rem;
+            }
+            .circle-gallery-container {
+                padding-top: 10px;
+            }
+            .circle-img {
+                width: 52px;
+                height: 52px;
+            }
+            .circle-label {
+                font-size: 0.72rem;
+                margin-top: 4px;
+            }
+            .detail-right {
+                padding: 18px 20px;
+            }
+            .detail-title {
+                font-size: 1.2rem;
+                margin-bottom: 8px;
+            }
+            .detail-desc {
+                font-size: 0.88rem;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <!-- 主地圖區 -->
-    <div class="map-wrapper">
-        <img src="campus-map.JPG" alt="校園手繪地圖" class="map-img">
+    <!-- 整體橫屏舞台容器 -->
+    <div id="app-stage">
+        <!-- 主地圖區 -->
+        <div class="map-wrapper">
+            <img src="campus-map.JPG" alt="校園手繪地圖" class="map-img">
 
-        <!-- 熱點（每一個地點都包含 5 張圓形圖片與對應說明文字） -->
-        <div class="hotspot" id="spot-zonghe" onclick="showInfo('綜合大樓', '禮堂/社辦/體育館', '這裡是各大社團活動與專科教室集中地，放學後超熱鬧！', [
-            {src: 'images/zonghe_litang.jpg', label: '禮堂'},
-            {src: 'images/zonghe_badminton.jpg', label: '羽球場'},
-            {src: 'images/zonghe_pingpong.jpg', label: '桌球場'},
-            {src: 'images/zonghe_sports.jpg', label: '體育組辦公室'},
-            {src: 'images/zonghe_gym.jpg', label: '無'}
-        ])"></div>
+            <!-- 綜合大樓（src 為第一層圓形圖，detailSrc 為第二層實體圖） -->
+            <div class="hotspot" id="spot-zonghe" onclick="showInfo('綜合大樓', '禮堂/社辦/體育館', '這裡是各大社團活動與專科教室集中地，放學後超熱鬧！', [
+                {src: 'images/zonghe_litang.jpg', detailSrc: 'images/zonghe_litang_real.jpg', label: '禮堂', desc: '全校大型集會、演講比賽與社團成果發表的核心場地，舞台燈光與音響設備齊全。'},
+                {src: 'images/zonghe_badminton.jpg', detailSrc: 'images/zonghe_badminton_real.jpg', label: '羽球場', desc: '室內木質地板球場，風雨無阻皆可進行羽球課程與校隊日常訓練。'},
+                {src: 'images/zonghe_pingpong.jpg', detailSrc: 'images/zonghe_pingpong_real.jpg', label: '桌球場', desc: '設有多張標準比賽球桌，下課與午休時間常有同學在此切磋球技。'},
+                {src: 'images/zonghe_sports.jpg', detailSrc: 'images/zonghe_sports_real.jpg', label: '體育組辦公室', desc: '辦理體育器材借用、校隊事務與運動會報名相關業務的行政中心。'},
+                {src: 'images/zonghe_gym.jpg', detailSrc: 'images/zonghe_gym_real.jpg', label: '無', desc: ''}
+            ])"></div>
 
-        <div class="hotspot" id="spot-science" onclick="showInfo('科學大樓', '實驗室大樓', '包含物理、化學、生物實驗室，上分科實驗課必去的場所。', [
-            {src: 'images/science_physics.jpg', label: '物理實驗室'},
-            {src: 'images/science_green.jpg', label: '綠苑講堂'},
-            {src: 'images/science_bio.jpg', label: '生物實驗室'},
-            {src: 'images/science_kbook.jpg', label: 'K書中心'},
-            {src: 'images/science_3d.jpg', label: '3D自造實驗室'}
-        ])"></div>
+            <!-- 科學大樓 -->
+            <div class="hotspot" id="spot-science" onclick="showInfo('科學大樓', '實驗室大樓', '包含物理、化學、生物實驗室，上分科實驗課必去的場所。', [
+                {src: 'images/science_physics.jpg', detailSrc: 'images/science_physics_real.jpg', label: '物理實驗室', desc: '配備光學、力學與電磁學實驗儀器，讓同學透過動手操作驗證物理定律。'},
+                {src: 'images/science_green.jpg', detailSrc: 'images/science_green_real.jpg', label: '綠苑講堂', desc: '階梯式視聽演講廳，常用於科學講座、專題發表與跨班級聯合課程。'},
+                {src: 'images/science_bio.jpg', detailSrc: 'images/science_bio_real.jpg', label: '生物實驗室', desc: '備有高倍率顯微鏡與豐富動植物標本，是探索微觀生命奧秘的基地。'},
+                {src: 'images/science_kbook.jpg', detailSrc: 'images/science_kbook_real.jpg', label: 'K書中心', desc: '安靜明亮的自習空間，配有獨立座位與閱讀燈，段考前總是一位難求。'},
+                {src: 'images/science_3d.jpg', detailSrc: 'images/science_3d_real.jpg', label: '3D自造實驗室', desc: '設有 3D 列印機與雷射切割機，支援同學將創意設計轉化為實體作品。'}
+            ])"></div>
 
-        <div class="hotspot" id="spot-pond" onclick="showInfo('魚池', '校貓基地 🐱', '生態豐富的小魚池，也是校貓下午最喜歡曬太陽擼貓的聖地！', [
-            {src: 'images/pond_fish.jpg', label: '錦鯉池'},
-            {src: 'images/pond_cat1.jpg', label: '校貓阿橘'},
-            {src: 'images/pond_cat2.jpg', label: '校貓花花'},
-            {src: 'images/pond_bridge.jpg', label: '九曲橋'},
-            {src: 'images/pond_rest.jpg', label: '涼亭'}
-        ])"></div>
+            <!-- 魚池 -->
+            <div class="hotspot" id="spot-pond" onclick="showInfo('魚池', '校貓基地 🐱', '生態豐富的小魚池，也是校貓下午最喜歡曬太陽擼貓的聖地！', [
+                {src: 'images/pond_fish.jpg', detailSrc: 'images/pond_fish_real.jpg', label: '錦鯉池', desc: '池水清澈見底，養有許多色彩斑斕的錦鯉，下課時常吸引同學駐足觀賞。'},
+                {src: 'images/pond_cat1.jpg', detailSrc: 'images/pond_cat1_real.jpg', label: '校貓阿橘', desc: '校園人氣王，個性親人貪吃，午後最喜歡躺在池畔石頭上翻肚曬太陽。'},
+                {src: 'images/pond_cat2.jpg', detailSrc: 'images/pond_cat2_real.jpg', label: '校貓花花', desc: '毛色優雅的三花貓，常在樹蔭下巡邏，心情好時會主動蹭人討摸。'},
+                {src: 'images/pond_bridge.jpg', detailSrc: 'images/pond_bridge_real.jpg', label: '九曲橋', desc: '橫跨魚池水面的木造曲橋，是校園內極具詩意的拍照與散步角落。'},
+                {src: 'images/pond_rest.jpg', detailSrc: 'images/pond_rest_real.jpg', label: '涼亭', desc: '古色古香的木構涼亭，微風徐徐吹來，最適合中午和朋友聊天小憩。'}
+            ])"></div>
 
-        <div class="hotspot" id="spot-ziyuan" onclick="showInfo('資源大樓', '藝能科教室', '提供學生學習資源諮商、輔導與資訊課程地點。', [
-            {src: 'images/ziyuan_library.jpg', label: '圖書館'},
-            {src: 'images/ziyuan_computer.jpg', label: '電腦教室'},
-            {src: 'images/ziyuan_art.jpg', label: '美術教室'},
-            {src: 'images/ziyuan_music.jpg', label: '音樂教室'},
-            {src: 'images/ziyuan_health.jpg', label: '健康中心'}
-        ])"></div>
+            <!-- 資源大樓 -->
+            <div class="hotspot" id="spot-ziyuan" onclick="showInfo('資源大樓', '藝能科教室', '提供學生學習資源諮商、輔導與資訊課程地點。', [
+                {src: 'images/ziyuan_library.jpg', detailSrc: 'images/ziyuan_library_real.jpg', label: '圖書館', desc: '館藏豐富多元，除了各類書籍與期刊外，還設有舒適的沙發閱讀區。'},
+                {src: 'images/ziyuan_computer.jpg', detailSrc: 'images/ziyuan_computer_real.jpg', label: '電腦教室', desc: '配備高效能電腦與專業軟體，進行程式設計、影音剪輯與資訊課程。'},
+                {src: 'images/ziyuan_art.jpg', detailSrc: 'images/ziyuan_art_real.jpg', label: '美術教室', desc: '採光充足且備有畫架與雕塑工具，展現同學藝術創作能量的空間。'},
+                {src: 'images/ziyuan_music.jpg', detailSrc: 'images/ziyuan_music_real.jpg', label: '音樂教室', desc: '隔音完善並備有平台鋼琴與各式樂器，悠揚的歌聲與琴聲常由此傳出。'},
+                {src: 'images/ziyuan_health.jpg', detailSrc: 'images/ziyuan_health_real.jpg', label: '健康中心', desc: '提供傷病緊急處理、健康檢查與衛生保健諮詢，守護全校師生健康。'},
+                {src: 'images/ziyuan_swimming.jpg', detailSrc: 'images/ziyuan_swimming_real.jpg', label: '游泳池', desc: '標準泳道設計，夏季體育課的清涼聖地，也是游泳校隊培訓基地。'}
+            ])"></div>
 
-        <div class="hotspot" id="spot-zhengyi" onclick="showInfo('正誼樓', '班級主要教室', '主要教學大樓之一，是大家平時課堂學習的核心場所。', [
-            {src: 'images/zhengyi_admin.jpg', label: '學務處'},
-            {src: 'images/zhengyi_academic.jpg', label: '教務處'},
-            {src: 'images/zhengyi_general.jpg', label: '總務處'},
-            {src: 'images/zhengyi_counseling.jpg', label: '輔導室'},
-            {src: 'images/zhengyi_security.jpg', label: '校安中心'}
-        ])"></div>
+            <!-- 正誼樓 -->
+            <div class="hotspot" id="spot-zhengyi" onclick="showInfo('正誼樓', '班級主要教室', '主要教學大樓之一，是大家平時課堂學習的核心場所。', [
+                {src: 'images/zhengyi_admin.jpg', detailSrc: 'images/zhengyi_admin_real.jpg', label: '學務處', desc: '負責學生社團活動、獎懲出缺席、生活輔導與校園大型活動籌辦。'},
+                {src: 'images/zhengyi_academic.jpg', detailSrc: 'images/zhengyi_academic_real.jpg', label: '教務處', desc: '掌理課程編排、段考選課、成績登錄與各項升學考試報名業務。'},
+                {src: 'images/zhengyi_general.jpg', detailSrc: 'images/zhengyi_general_real.jpg', label: '總務處', desc: '負責校園環境維護、設施修繕、場地借用與各項採購行政支援。'},
+                {src: 'images/zhengyi_counseling.jpg', detailSrc: 'images/zhengyi_counseling_real.jpg', label: '輔導室', desc: '提供生涯規劃諮詢、心理諮商與學習歷程指導，陪伴學生成長。'},
+                {src: 'images/zhengyi_security.jpg', detailSrc: 'images/zhengyi_security_real.jpg', label: '校安中心', desc: '全天候守護校園安全，協助處理突發事件、交通導護與失物招領。'}
+            ])"></div>
 
-        <div class="hotspot" id="spot-jinde" onclick="showInfo('進德樓', '教師辦公室/高三聚集地', '室內體育課、週會與大型全校集會活動的地點。', [
-            {src: 'images/jinde_canteen.jpg', label: '福利社'},
-            {src: 'images/jinde_office.jpg', label: '行政辦公室'},
-            {src: 'images/jinde_meeting.jpg', label: '會議室'},
-            {src: 'images/jinde_stage.jpg', label: '舞台區'},
-            {src: 'images/jinde_balcony.jpg', label: '看台區'}
-        ])"></div>
+            <!-- 進德樓 -->
+            <div class="hotspot" id="spot-jinde" onclick="showInfo('進德樓', '教師辦公室/高三聚集地', '室內體育課、週會與大型全校集會活動的地點。', [
+                {src: 'images/jinde_canteen.jpg', detailSrc: 'images/jinde_canteen_real.jpg', label: '福利社', desc: '販售各式點心、飲料、文具與制服，下課十分鐘永遠擠滿人潮。'},
+                {src: 'images/jinde_office.jpg', detailSrc: 'images/jinde_office_real.jpg', label: '行政辦公室', desc: '各科教師與導師辦公空間，課餘時間常能看見同學排隊向老師請教問題。'},
+                {src: 'images/jinde_meeting.jpg', detailSrc: 'images/jinde_meeting_real.jpg', label: '會議室', desc: '舉辦校務會議、班聯會幹部討論與對外貴賓接待的重要場所。'},
+                {src: 'images/jinde_stage.jpg', detailSrc: 'images/jinde_stage_real.jpg', label: '舞台區', desc: '舉辦全校週會、頒獎典禮與班際歌唱比賽的主舞台。'},
+                {src: 'images/jinde_balcony.jpg', detailSrc: 'images/jinde_balcony_real.jpg', label: '看台區', desc: '居高臨下的觀眾席視野極佳，是觀賞室內球賽與集會活動的最佳位置。'}
+            ])"></div>
 
-        <div class="hotspot" id="spot-field" onclick="showInfo('操場', '運動集會場地', '中午放學熱門聚會點，常有籃球與排球友誼賽！', [
-            {src: 'images/field_run.jpg', label: '跑道'},
-            {src: 'images/field_basket.jpg', label: '籃球場'},
-            {src: 'images/field_volley.jpg', label: '排球場'},
-            {src: 'images/field_stand.jpg', label: '司令台'},
-            {src: 'images/field_grass.jpg', label: '草坪區'}
-        ])"></div>
+            <!-- 操場 -->
+            <div class="hotspot" id="spot-field" onclick="showInfo('操場', '運動集會場地', '中午放學熱門聚會點，常有籃球與排球友誼賽！', [
+                {src: 'images/field_run.jpg', detailSrc: 'images/field_run_real.jpg', label: '跑道', desc: '標準 PU 紅色跑道，無論是體育課測驗或放學後慢跑都相當舒適。'},
+                {src: 'images/field_basket.jpg', detailSrc: 'images/field_basket_real.jpg', label: '籃球場', desc: '設有多座全場籃框，每天中午與放學後總是有熱血的鬥牛比賽。'},
+                {src: 'images/field_volley.jpg', detailSrc: 'images/field_volley_real.jpg', label: '排球場', desc: '校園人氣最高的運動場地之一，班際排球賽時周邊總是擠滿加油人潮。'},
+                {src: 'images/field_stand.jpg', detailSrc: 'images/field_stand_real.jpg', label: '司令台', desc: '朝會升旗與校慶運動會開幕典禮的指揮中心，見證無數青春榮耀。'},
+                {src: 'images/field_grass.jpg', detailSrc: 'images/field_grass_real.jpg', label: '草坪區', desc: '操場中央的綠意大草皮，適合進行團康活動、野餐或坐著仰望天空。'}
+            ])"></div>
 
-        <div class="hotspot" id="spot-houzong" onclick="showInfo('後綜合大樓', '實驗室', '學校行政單位集中地，提供各項服務與支援。', [
-            {src: 'images/houzong_cook.jpg', label: '烹飪教室'},
-            {src: 'images/houzong_geology.jpg', label: '地科教室'},
-            {src: 'images/houzong_equipment.jpg', label: '設備組'},
-            {src: 'images/houzong_supplies.jpg', label: '器材室'},
-            {src: 'images/houzong_lab.jpg', label: '實驗室'}
-        ])"></div>
-    </div>
+            <!-- 後綜合大樓 -->
+            <div class="hotspot" id="spot-houzong" onclick="showInfo('後綜合大樓', '實驗室', '學校行政單位集中地，提供各項服務與支援。', [
+                {src: 'images/houzong_cook.jpg', detailSrc: 'images/houzong_cook_real.jpg', label: '烹飪教室', desc: '配有完善流理台、烤箱與廚具，家政課時整棟樓都會飄出誘人香氣。'},
+                {src: 'images/houzong_geology.jpg', detailSrc: 'images/houzong_geology_real.jpg', label: '地科教室', desc: '展示各類岩石礦物標本與天文觀測器材，帶領同學認識地球與宇宙。'},
+                {src: 'images/houzong_equipment.jpg', detailSrc: 'images/houzong_equipment_real.jpg', label: '設備組', desc: '管理全校教學視聽器材、實驗耗材與教室投影設備維護。'},
+                {src: 'images/houzong_supplies.jpg', detailSrc: 'images/houzong_supplies_real.jpg', label: '器材室', desc: '存放各類活動道具、帳篷與實驗備品，支援校內大型活動運作。'},
+                {src: 'images/houzong_lab.jpg', detailSrc: 'images/houzong_lab_real.jpg', label: '實驗室', desc: '提供專題研究與科學展覽實驗使用的獨立空間，孕育無數科展佳作。'}
+            ])"></div>
+        </div>
 
-    <!-- 彈出視窗 Modal -->
-    <div id="infoModal" class="modal" onclick="closeInfo(event)">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <span class="close-btn" onclick="hideInfo()">×</span>
+        <!-- 第一層彈出視窗 Modal -->
+        <div id="infoModal" class="modal" onclick="closeInfo(event)">
+            <div class="modal-content" onclick="event.stopPropagation()">
+                <span class="close-btn" onclick="hideInfo()">×</span>
 
-            <!-- 最上方與中間：建築物介紹 -->
-            <div class="info-section">
-                <span id="modalTag" class="tag">區域介紹</span>
-                <h2 id="modalTitle" class="modal-title">地點名稱</h2>
-                <p id="modalBody" class="modal-body">詳細介紹內容...</p>
+                <div class="info-section">
+                    <span id="modalTag" class="tag">區域介紹</span>
+                    <h2 id="modalTitle" class="modal-title">地點名稱</h2>
+                    <p id="modalBody" class="modal-body">詳細介紹內容...</p>
+                </div>
+
+                <div id="circleGallery" class="circle-gallery-container"></div>
             </div>
+        </div>
 
-            <!-- 最下方：5張圓形照片 + 文字說明橫排 -->
-            <div id="circleGallery" class="circle-gallery-container"></div>
+        <!-- 第二層彈出視窗：獨立實體圖 + 文字介紹 -->
+        <div id="detailModal" class="detail-modal" onclick="closeDetailModal(event)">
+            <div class="detail-modal-content" onclick="event.stopPropagation()">
+                <span class="close-btn" onclick="hideDetailModal()">×</span>
+                
+                <!-- 左邊：另一張實體圖 -->
+                <div class="detail-left">
+                    <img id="detailImg" src="" alt="設施實體照片">
+                </div>
+
+                <!-- 右邊：文字介紹 -->
+                <div class="detail-right">
+                    <h3 id="detailTitle" class="detail-title">設施名稱</h3>
+                    <p id="detailDesc" class="detail-desc">設施詳細文字介紹...</p>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -299,13 +469,25 @@
         let currentPhotoList = [];
         let activePhotoIndex = 0;
 
-        // 顯示彈出視窗
+        function tryLockLandscape() {
+            if (screen.orientation && screen.orientation.lock) {
+                screen.orientation.lock('landscape').catch(() => {});
+            }
+        }
+        window.addEventListener('load', tryLockLandscape);
+
+        // 顯示第一層彈出視窗
         function showInfo(title, tag, body, photos = []) {
             document.getElementById('modalTitle').innerText = title;
             document.getElementById('modalTag').innerText = tag;
             document.getElementById('modalBody').innerText = body;
 
-            currentPhotoList = photos;
+            currentPhotoList = photos.filter(photo => {
+                if (!photo || !photo.src) return false;
+                const cleanLabel = (photo.label || '').trim();
+                return cleanLabel !== '' && cleanLabel !== '無';
+            });
+
             activePhotoIndex = 0;
 
             renderCircleGallery();
@@ -328,15 +510,15 @@
                 const item = document.createElement('div');
                 item.className = `circle-item ${index === activePhotoIndex ? 'active' : ''}`;
                 
-                // 點擊切換高亮外框
                 item.onclick = () => {
                     activePhotoIndex = index;
                     updateActiveCircle();
+                    openDetailModal(photo);
                 };
 
                 const img = document.createElement('img');
                 img.className = 'circle-img';
-                img.src = photo.src;
+                img.src = photo.src; // 第一層圓形圖使用 src
                 img.alt = photo.label || `照片 ${index + 1}`;
 
                 const label = document.createElement('span');
@@ -361,7 +543,31 @@
             });
         }
 
+        // 開啟第二層詳細介紹視窗（優先載入獨立實體圖 detailSrc）
+        function openDetailModal(photo) {
+            const detailImg = document.getElementById('detailImg');
+            detailImg.src = photo.detailSrc || photo.src;
+            detailImg.alt = photo.label || '設施實體圖';
+            
+            document.getElementById('detailTitle').innerText = photo.label || '設施介紹';
+            document.getElementById('detailDesc').innerText = photo.desc || '暫無詳細文字說明。';
+            document.getElementById('detailModal').style.display = 'flex';
+        }
+
+        // 關閉第二層視窗
+        function hideDetailModal() {
+            document.getElementById('detailModal').style.display = 'none';
+        }
+
+        function closeDetailModal(event) {
+            if (event.target.id === 'detailModal') {
+                hideDetailModal();
+            }
+        }
+
+        // 關閉第一層視窗（同時確保第二層一併關閉）
         function hideInfo() {
+            hideDetailModal();
             document.getElementById('infoModal').style.display = 'none';
         }
 

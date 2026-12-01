@@ -94,15 +94,16 @@
             z-index: 5;
         }
 
-        /* 各建築物位置與大小設定 */
-        #spot-zonghe  { top: 24%; left: 18%; width: 27%; height: 17%; }
-        #spot-science { top: 44%; left: 18%; width: 19%; height: 10%; }
-        #spot-pond    { top: 54%; left: 15%; width: 11%; height: 6%;  }
-        #spot-ziyuan  { top: 60%; left: 10%; width: 25%; height: 14%; }
-        #spot-zhengyi { top: 56%; left: 36%; width: 51%; height: 13%; }
-        #spot-jinde   { top: 24%; left: 84%; width: 12%; height: 33%; }
-        #spot-field   { top: 28%; left: 48%; width: 37%; height: 28%; }
-        #spot-houzong { top: 25%; left: 10%; width: 6%;  height: 35%; }
+        /* 各建築物位置與大小設定（可依地圖實際位置微調） */
+        #spot-zonghe    { top: 24%; left: 18%; width: 27%; height: 17%; }
+        #spot-science   { top: 44%; left: 18%; width: 19%; height: 10%; }
+        #spot-ziyuan    { top: 60%; left: 10%; width: 25%; height: 15%; }
+        #spot-zhengyi   { top: 56%; left: 36%; width: 51%; height: 13%; }
+        #spot-jinde     { top: 24%; left: 84%; width: 12%; height: 33%; }
+        #spot-houzong   { top: 25%; left: 10%; width: 6%;  height: 35%; }
+        #spot-guard     { top: 74%; left: 68%; width: 4%;  height: 6%;  }
+        #spot-frontgate { top: 76%; left: 62%; width: 7%;  height: 5%;  }
+        #spot-backgate  { top: 18%; left: 47%; width: 6%;  height: 5%;  }
 
         /* 第一層彈出視窗 Modal */
         .modal {
@@ -146,7 +147,7 @@
             font-weight: bold;
             color: #888;
             cursor: pointer;
-            z-index: 10;
+            z-index: 20;
             line-height: 1;
         }
 
@@ -267,19 +268,93 @@
             animation: popup 0.25s ease;
         }
 
-        /* 左側實體圖片區塊 */
+        /* 左側實體圖片滑動區塊 */
         .detail-left {
             width: 50%;
             height: 100%;
             background-color: #eaeaea;
             flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+            touch-action: pan-y;
+            user-select: none;
+            cursor: grab;
         }
 
-        .detail-left img {
+        .detail-left:active {
+            cursor: grabbing;
+        }
+
+        .detail-track {
+            display: flex;
             width: 100%;
             height: 100%;
+            transition: transform 0.28s ease;
+        }
+
+        .detail-track img {
+            width: 100%;
+            height: 100%;
+            flex: 0 0 100%;
             object-fit: cover;
             display: block;
+            pointer-events: none;
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.45);
+            color: #ffffff;
+            font-size: 18px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 5;
+            transition: background-color 0.2s ease;
+        }
+
+        .slider-arrow:hover {
+            background-color: rgba(0, 0, 0, 0.72);
+        }
+
+        .slider-arrow.prev { left: 8px; }
+        .slider-arrow.next { right: 8px; }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+            z-index: 5;
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 4px 8px;
+            border-radius: 999px;
+        }
+
+        .slider-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.55);
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .slider-dot.active {
+            background-color: #ffffff;
+            transform: scale(1.25);
         }
 
         /* 右側文字介紹區塊 */
@@ -346,6 +421,11 @@
             .detail-desc {
                 font-size: 0.88rem;
             }
+            .slider-arrow {
+                width: 24px;
+                height: 24px;
+                font-size: 15px;
+            }
         }
     </style>
 </head>
@@ -373,15 +453,6 @@
                 {src: 'images/science_bio.jpg', detailSrc: 'images/science_bio_real.jpg', label: '生物實驗室', desc: '備有高倍率顯微鏡與豐富動植物標本，是探索微觀生命奧秘的基地。'},
                 {src: 'images/science_kbook.jpg', detailSrc: 'images/science_kbook_real.jpg', label: 'K書中心', desc: '安靜明亮的自習空間，配有獨立座位與閱讀燈，段考前總是一位難求。'},
                 {src: 'images/science_3d.jpg', detailSrc: 'images/science_3d_real.jpg', label: '3D自造實驗室', desc: '設有 3D 列印機與雷射切割機，支援同學將創意設計轉化為實體作品。'}
-            ])"></div>
-
-            <!-- 魚池 -->
-            <div class="hotspot" id="spot-pond" onclick="showInfo('魚池', '校貓基地 🐱', '生態豐富的小魚池，也是校貓下午最喜歡曬太陽擼貓的聖地！', [
-                {src: 'images/pond_fish.jpg', detailSrc: 'images/pond_fish_real.jpg', label: '錦鯉池', desc: '池水清澈見底，養有許多色彩斑斕的錦鯉，下課時常吸引同學駐足觀賞。'},
-                {src: 'images/pond_cat1.jpg', detailSrc: 'images/pond_cat1_real.jpg', label: '校貓阿橘', desc: '校園人氣王，個性親人貪吃，午後最喜歡躺在池畔石頭上翻肚曬太陽。'},
-                {src: 'images/pond_cat2.jpg', detailSrc: 'images/pond_cat2_real.jpg', label: '校貓花花', desc: '毛色優雅的三花貓，常在樹蔭下巡邏，心情好時會主動蹭人討摸。'},
-                {src: 'images/pond_bridge.jpg', detailSrc: 'images/pond_bridge_real.jpg', label: '九曲橋', desc: '橫跨魚池水面的木造曲橋，是校園內極具詩意的拍照與散步角落。'},
-                {src: 'images/pond_rest.jpg', detailSrc: 'images/pond_rest_real.jpg', label: '涼亭', desc: '古色古香的木構涼亭，微風徐徐吹來，最適合中午和朋友聊天小憩。'}
             ])"></div>
 
             <!-- 資源大樓 -->
@@ -412,15 +483,6 @@
                 {src: 'images/jinde_balcony.jpg', detailSrc: 'images/jinde_balcony_real.jpg', label: '看台區', desc: '居高臨下的觀眾席視野極佳，是觀賞室內球賽與集會活動的最佳位置。'}
             ])"></div>
 
-            <!-- 操場 -->
-            <div class="hotspot" id="spot-field" onclick="showInfo('操場', '運動集會場地', '中午放學熱門聚會點，常有籃球與排球友誼賽！', [
-                {src: 'images/field_run.jpg', detailSrc: 'images/field_run_real.jpg', label: '跑道', desc: '標準 PU 紅色跑道，無論是體育課測驗或放學後慢跑都相當舒適。'},
-                {src: 'images/field_basket.jpg', detailSrc: 'images/field_basket_real.jpg', label: '籃球場', desc: '設有多座全場籃框，每天中午與放學後總是有熱血的鬥牛比賽。'},
-                {src: 'images/field_volley.jpg', detailSrc: 'images/field_volley_real.jpg', label: '排球場', desc: '校園人氣最高的運動場地之一，班際排球賽時周邊總是擠滿加油人潮。'},
-                {src: 'images/field_stand.jpg', detailSrc: 'images/field_stand_real.jpg', label: '司令台', desc: '朝會升旗與校慶運動會開幕典禮的指揮中心，見證無數青春榮耀。'},
-                {src: 'images/field_grass.jpg', detailSrc: 'images/field_grass_real.jpg', label: '草坪區', desc: '操場中央的綠意大草皮，適合進行團康活動、野餐或坐著仰望天空。'}
-            ])"></div>
-
             <!-- 後綜合大樓 -->
             <div class="hotspot" id="spot-houzong" onclick="showInfo('後綜合大樓', '實驗室', '學校行政單位集中地，提供各項服務與支援。', [
                 {src: 'images/houzong_cook.jpg', detailSrc: 'images/houzong_cook_real.jpg', label: '烹飪教室', desc: '配有完善流理台、烤箱與廚具，家政課時整棟樓都會飄出誘人香氣。'},
@@ -429,6 +491,33 @@
                 {src: 'images/houzong_supplies.jpg', detailSrc: 'images/houzong_supplies_real.jpg', label: '器材室', desc: '存放各類活動道具、帳篷與實驗備品，支援校內大型活動運作。'},
                 {src: 'images/houzong_lab.jpg', detailSrc: 'images/houzong_lab_real.jpg', label: '實驗室', desc: '提供專題研究與科學展覽實驗使用的獨立空間，孕育無數科展佳作。'}
             ])"></div>
+
+            <!-- 警衛室（直接開啟第二層，5 張照片可左右滑） -->
+            <div class="hotspot" id="spot-guard" onclick="showDirectDetail(
+                '警衛室',
+                [
+                    'images/guard_real_1.jpg',
+                    'images/guard_real_2.jpg',
+                    'images/guard_real_3.jpg',
+                    'images/guard_real_4.jpg',
+                    'images/guard_real_5.jpg'
+                ],
+                '負責訪客登記、證件查驗、晚間巡邏與緊急狀況通報，常常出現可愛的校貓小花。'
+            )"></div>
+
+            <!-- 前門（直接開啟第二層） -->
+            <div class="hotspot" id="spot-frontgate" onclick="showDirectDetail(
+                '前門',
+                ['images/frontgate_real.jpg'],
+                '學校主要出入口，上放學尖峰時段人潮與車流最為熱鬧，也是新生入學與重要活動迎賓的門面。'
+            )"></div>
+
+            <!-- 後門（直接開啟第二層） -->
+            <div class="hotspot" id="spot-backgate" onclick="showDirectDetail(
+                '後門',
+                ['images/backgate_real.jpg'],
+                '連接鄰近巷弄與周邊生活圈的出入口，放學後常是同學步行返家或前往附近覓食的常用路線。'
+            )"></div>
         </div>
 
         <!-- 第一層彈出視窗 Modal -->
@@ -446,14 +535,17 @@
             </div>
         </div>
 
-        <!-- 第二層彈出視窗：獨立實體圖 + 文字介紹 -->
+        <!-- 第二層彈出視窗：獨立實體圖（支援左右滑動） + 文字介紹 -->
         <div id="detailModal" class="detail-modal" onclick="closeDetailModal(event)">
             <div class="detail-modal-content" onclick="event.stopPropagation()">
                 <span class="close-btn" onclick="hideDetailModal()">×</span>
                 
-                <!-- 左邊：另一張實體圖 -->
-                <div class="detail-left">
-                    <img id="detailImg" src="" alt="設施實體照片">
+                <!-- 左邊：實體圖滑動區 -->
+                <div class="detail-left" id="detailSlider">
+                    <div class="detail-track" id="detailTrack"></div>
+                    <button type="button" class="slider-arrow prev" id="prevSlideBtn" onclick="changeSlide(-1)" aria-label="上一張">‹</button>
+                    <button type="button" class="slider-arrow next" id="nextSlideBtn" onclick="changeSlide(1)" aria-label="下一張">›</button>
+                    <div class="slider-dots" id="sliderDots"></div>
                 </div>
 
                 <!-- 右邊：文字介紹 -->
@@ -468,6 +560,12 @@
     <script>
         let currentPhotoList = [];
         let activePhotoIndex = 0;
+
+        // 第二層輪播狀態
+        let detailSlides = [];
+        let currentSlideIndex = 0;
+        let dragStartX = null;
+        let isDragging = false;
 
         function tryLockLandscape() {
             if (screen.orientation && screen.orientation.lock) {
@@ -513,12 +611,16 @@
                 item.onclick = () => {
                     activePhotoIndex = index;
                     updateActiveCircle();
-                    openDetailModal(photo);
+                    openDetailModal({
+                        label: photo.label,
+                        images: [photo.detailSrc || photo.src],
+                        desc: photo.desc
+                    });
                 };
 
                 const img = document.createElement('img');
                 img.className = 'circle-img';
-                img.src = photo.src; // 第一層圓形圖使用 src
+                img.src = photo.src;
                 img.alt = photo.label || `照片 ${index + 1}`;
 
                 const label = document.createElement('span');
@@ -543,15 +645,123 @@
             });
         }
 
-        // 開啟第二層詳細介紹視窗（優先載入獨立實體圖 detailSrc）
-        function openDetailModal(photo) {
-            const detailImg = document.getElementById('detailImg');
-            detailImg.src = photo.detailSrc || photo.src;
-            detailImg.alt = photo.label || '設施實體圖';
-            
-            document.getElementById('detailTitle').innerText = photo.label || '設施介紹';
-            document.getElementById('detailDesc').innerText = photo.desc || '暫無詳細文字說明。';
+        // 渲染第二層輪播圖片與圓點
+        function renderDetailSlider(images, altText) {
+            const track = document.getElementById('detailTrack');
+            const dotsContainer = document.getElementById('sliderDots');
+            const prevBtn = document.getElementById('prevSlideBtn');
+            const nextBtn = document.getElementById('nextSlideBtn');
+
+            detailSlides = Array.isArray(images) && images.length > 0 ? images : [''];
+            currentSlideIndex = 0;
+
+            track.innerHTML = '';
+            dotsContainer.innerHTML = '';
+
+            detailSlides.forEach((src, idx) => {
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = `${altText} (${idx + 1}/${detailSlides.length})`;
+                track.appendChild(img);
+
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = `slider-dot ${idx === 0 ? 'active' : ''}`;
+                dot.setAttribute('aria-label', `第 ${idx + 1} 張照片`);
+                dot.onclick = () => goToSlide(idx);
+                dotsContainer.appendChild(dot);
+            });
+
+            const hasMultiple = detailSlides.length > 1;
+            prevBtn.style.display = hasMultiple ? 'flex' : 'none';
+            nextBtn.style.display = hasMultiple ? 'flex' : 'none';
+            dotsContainer.style.display = hasMultiple ? 'flex' : 'none';
+
+            updateSlidePosition();
+        }
+
+        function updateSlidePosition() {
+            const track = document.getElementById('detailTrack');
+            const dots = document.querySelectorAll('.slider-dot');
+            track.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentSlideIndex);
+            });
+        }
+
+        function goToSlide(index) {
+            if (!detailSlides.length) return;
+            const total = detailSlides.length;
+            currentSlideIndex = ((index % total) + total) % total;
+            updateSlidePosition();
+        }
+
+        function changeSlide(step) {
+            goToSlide(currentSlideIndex + step);
+        }
+
+        // 綁定觸控與滑鼠左右滑動
+        (function bindSliderSwipe() {
+            const slider = document.getElementById('detailSlider');
+            const threshold = 35;
+
+            function getClientX(e) {
+                if (e.touches && e.touches.length > 0) return e.touches[0].clientX;
+                if (e.changedTouches && e.changedTouches.length > 0) return e.changedTouches[0].clientX;
+                return e.clientX;
+            }
+
+            function handleStart(e) {
+                if (e.target.closest('.slider-arrow') || e.target.closest('.slider-dot')) return;
+                if (detailSlides.length <= 1) return;
+                dragStartX = getClientX(e);
+                isDragging = true;
+            }
+
+            function handleEnd(e) {
+                if (!isDragging || dragStartX === null) return;
+                const endX = getClientX(e);
+                const diffX = endX - dragStartX;
+
+                if (Math.abs(diffX) >= threshold) {
+                    if (diffX < 0) {
+                        changeSlide(1);
+                    } else {
+                        changeSlide(-1);
+                    }
+                }
+
+                dragStartX = null;
+                isDragging = false;
+            }
+
+            slider.addEventListener('touchstart', handleStart, { passive: true });
+            slider.addEventListener('touchend', handleEnd, { passive: true });
+
+            slider.addEventListener('mousedown', handleStart);
+            window.addEventListener('mouseup', handleEnd);
+        })();
+
+        // 開啟第二層詳細介紹視窗
+        function openDetailModal(data) {
+            const titleText = data.label || '設施介紹';
+            const imgs = data.images || (data.detailSrc ? [data.detailSrc] : [data.src]);
+
+            renderDetailSlider(imgs, titleText);
+            document.getElementById('detailTitle').innerText = titleText;
+            document.getElementById('detailDesc').innerText = data.desc || '暫無詳細文字說明。';
             document.getElementById('detailModal').style.display = 'flex';
+        }
+
+        // 跳過第一層，直接開啟第二層詳細介紹視窗
+        function showDirectDetail(title, images, desc) {
+            document.getElementById('infoModal').style.display = 'none';
+            openDetailModal({
+                label: title,
+                images: Array.isArray(images) ? images : [images],
+                desc: desc
+            });
         }
 
         // 關閉第二層視窗

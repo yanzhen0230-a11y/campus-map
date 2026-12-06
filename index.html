@@ -174,17 +174,6 @@
             font-size: 0.98rem;
         }
 
-        .tag {
-            display: inline-block;
-            align-self: flex-start;
-            background-color: #fef3e0;
-            color: #8a5a00;
-            padding: 3px 10px;
-            border-radius: 10px;
-            font-size: 0.82rem;
-            font-weight: bold;
-        }
-
         /* 圓形圖片容器 */
         .circle-gallery-container {
             display: flex;
@@ -438,7 +427,7 @@
             <img src="campus-map.JPG" alt="校園手繪地圖" class="map-img">
 
             <!-- 綜合大樓（src 為第一層圓形圖，detailSrc 為第二層實體圖） -->
-            <div class="hotspot" id="spot-zonghe" onclick="showInfo('綜合大樓', '禮堂/社辦/體育館', '這裡是各大社團活動與專科教室集中地，放學後超熱鬧！', [
+            <div class="hotspot" id="spot-zonghe" onclick="showInfo('綜合大樓', '這裡是各大社團活動與專科教室集中地，放學後超熱鬧！', [
                 {src: 'images/zonghe_litang.jpg', detailSrc: 'images/zonghe_litang_real.jpg', label: '禮堂', desc: '全校大型集會、演講比賽與社團成果發表的核心場地，舞台燈光與音響設備齊全。'},
                 {src: 'images/zonghe_badminton.jpg', detailSrc: 'images/zonghe_badminton_real.jpg', label: '羽球場', desc: '室內木質地板球場，風雨無阻皆可進行羽球課程與校隊日常訓練。'},
                 {src: 'images/zonghe_pingpong.jpg', detailSrc: 'images/zonghe_pingpong_real.jpg', label: '桌球場', desc: '設有多張標準比賽球桌，下課與午休時間常有同學在此切磋球技。'},
@@ -447,26 +436,26 @@
             ])"></div>
 
             <!-- 科學大樓 -->
-            <div class="hotspot" id="spot-science" onclick="showInfo('科學大樓', '實驗室大樓', '包含物理、化學、生物實驗室，上分科實驗課必去的場所。', [
+            <div class="hotspot" id="spot-science" onclick="showInfo('科學大樓', '包含物理、化學、生物實驗室，上分科實驗課必去的場所', [
                 {src: 'images/science_physics.jpg', detailSrc: 'images/science_physics_real.jpg', label: '物理實驗室', desc: '配備光學、力學與電磁學實驗儀器，讓同學透過動手操作驗證物理定律。'},
-                {src: 'images/science_green.jpg', detailSrc: 'images/science_green_real.jpg', label: '綠苑講堂', desc: '階梯式視聽演講廳，常用於科學講座、專題發表與跨班級聯合課程。'},
-                {src: 'images/science_bio.jpg', detailSrc: 'images/science_bio_real.jpg', label: '生物實驗室', desc: '備有高倍率顯微鏡與豐富動植物標本，是探索微觀生命奧秘的基地。'},
-                {src: 'images/science_kbook.jpg', detailSrc: 'images/science_kbook_real.jpg', label: 'K書中心', desc: '安靜明亮的自習空間，配有獨立座位與閱讀燈，段考前總是一位難求。'},
-                {src: 'images/science_3d.jpg', detailSrc: 'images/science_3d_real.jpg', label: '3D自造實驗室', desc: '設有 3D 列印機與雷射切割機，支援同學將創意設計轉化為實體作品。'}
+                {src: 'images/science_green.jpg', detailSrc: 'images/science_green_real.jpg', label: '綠苑講堂', desc: '階梯式視聽演講廳，常用於科學講座、專題發表與跨班級聯合課程'},
+                {src: 'images/science_bio.jpg', detailSrc: 'images/science_bio_real.jpg', label: '生物實驗室', desc: '備有高倍率顯微鏡與豐富動植物標本，是探索微觀生命奧秘的基地'},
+                {src: 'images/science_kbook.jpg', detailSrc: 'images/science_kbook_real.jpg', label: 'K書中心', desc: '安靜明亮的自習空間，配有獨立座位與閱讀燈，段考前總是一位難求'},
+                {src: 'images/science_3d.jpg', detailSrc: 'images/science_3d_real.jpg', label: '3D自造實驗室', desc: '設有 3D 列印機與雷射切割機，支援同學將創意設計轉化為實體作品'}
             ])"></div>
 
             <!-- 資源大樓 -->
-            <div class="hotspot" id="spot-ziyuan" onclick="showInfo('資源大樓', '藝能科教室', '提供學生學習資源諮商、輔導與資訊課程地點。', [
-                {src: 'images/ziyuan_library.jpg', detailSrc: 'images/ziyuan_library_real.jpg', label: '圖書館', desc: '館藏豐富多元，除了各類書籍與期刊外，還設有舒適的沙發閱讀區。'},
-                {src: 'images/ziyuan_computer.jpg', detailSrc: 'images/ziyuan_computer_real.jpg', label: '電腦教室', desc: '配備高效能電腦與專業軟體，進行程式設計、影音剪輯與資訊課程。'},
-                {src: 'images/ziyuan_art.jpg', detailSrc: 'images/ziyuan_art_real.jpg', label: '美術教室', desc: '採光充足且備有畫架與雕塑工具，展現同學藝術創作能量的空間。'},
-                {src: 'images/ziyuan_music.jpg', detailSrc: 'images/ziyuan_music_real.jpg', label: '音樂教室', desc: '隔音完善並備有平台鋼琴與各式樂器，悠揚的歌聲與琴聲常由此傳出。'},
-                {src: 'images/ziyuan_health.JPG', detailSrc: 'images/ziyuan_health_real.jpg', label: '健康中心', desc: '提供傷病緊急處理、健康檢查與衛生保健諮詢，守護全校師生健康。'},
-                {src: 'images/ziyuan_swimming.jpg', detailSrc: 'images/ziyuan_swimming_real.jpg', label: '游泳池', desc: '標準泳道設計，夏季體育課的清涼聖地，也是游泳校隊培訓基地。'}
+            <div class="hotspot" id="spot-ziyuan" onclick="showInfo('資源大樓', '提供學生學習資源諮商、輔導與資訊課程地點', [
+                {src: 'images/ziyuan_library.jpg', detailSrc: 'images/ziyuan_library_real.jpg', label: '圖書館', desc: '館藏豐富多元，除了各類書籍與期刊，ps..沙發區很適合睡午覺 嘻嘻'},
+                {src: 'images/ziyuan_computer.jpg', detailSrc: 'images/ziyuan_computer_real.jpg', label: '電腦教室', desc: '配備電腦與專業軟體，進行程式設計、影音剪輯與資訊課程'},
+                {src: 'images/ziyuan_art.jpg', detailSrc: 'images/ziyuan_art_real.jpg', label: '美術教室', desc: '採光充足，提供同學藝術創作的空間'},
+                {src: 'images/ziyuan_music.jpg', detailSrc: 'images/ziyuan_music_real.jpg', label: '音樂教室', desc: '悠揚的歌聲常由此傳出，阿~勒路亞~'},
+                {src: 'images/ziyuan_health.JPG', detailSrc: 'images/ziyuan_health_real.jpg', label: '健康中心', desc: '提供傷病緊急處理，護理師超溫柔的嗚嗚嗚。'},
+                {src: 'images/ziyuan_swimming.jpg', detailSrc: 'images/ziyuan_swimming_real.jpg', label: '游泳池', desc: '有時候水很冰，下水都會起雞皮疙瘩･_･'}
             ])"></div>
 
             <!-- 正誼樓 -->
-            <div class="hotspot" id="spot-zhengyi" onclick="showInfo('正誼樓', '班級主要教室', '主要教學大樓之一，是大家平時課堂學習的核心場所。', [
+            <div class="hotspot" id="spot-zhengyi" onclick="showInfo('正誼樓', '主要教學大樓之一，是大家平時課堂學習的核心場所。', [
                 {src: 'images/zhengyi_admin.jpg', detailSrc: 'images/zhengyi_admin_real.jpg', label: '學務處', desc: '負責學生社團活動、獎懲出缺席、生活輔導與校園大型活動籌辦。'},
                 {src: 'images/zhengyi_academic.jpg', detailSrc: 'images/zhengyi_academic_real.jpg', label: '教務處', desc: '掌理課程編排、段考選課、成績登錄與各項升學考試報名業務。'},
                 {src: 'images/zhengyi_general.jpg', detailSrc: 'images/zhengyi_general_real.jpg', label: '總務處', desc: '負責校園環境維護、設施修繕、場地借用與各項採購行政支援。'},
@@ -475,7 +464,7 @@
             ])"></div>
 
             <!-- 進德樓 -->
-            <div class="hotspot" id="spot-jinde" onclick="showInfo('進德樓', '教師辦公室/高三聚集地', '室內體育課、週會與大型全校集會活動的地點。', [
+            <div class="hotspot" id="spot-jinde" onclick="showInfo('進德樓', '室內體育課、週會與大型全校集會活動的地點。', [
                 {src: 'images/jinde_canteen.jpg', detailSrc: 'images/jinde_canteen_real.jpg', label: '福利社', desc: '販售各式點心、飲料、文具與制服，下課十分鐘永遠擠滿人潮。'},
                 {src: 'images/jinde_office.jpg', detailSrc: 'images/jinde_office_real.jpg', label: '行政辦公室', desc: '各科教師與導師辦公空間，課餘時間常能看見同學排隊向老師請教問題。'},
                 {src: 'images/jinde_meeting.jpg', detailSrc: 'images/jinde_meeting_real.jpg', label: '會議室', desc: '舉辦校務會議、班聯會幹部討論與對外貴賓接待的重要場所。'},
@@ -484,7 +473,7 @@
             ])"></div>
 
             <!-- 後綜合大樓 -->
-            <div class="hotspot" id="spot-houzong" onclick="showInfo('後綜合大樓', '實驗室', '學校行政單位集中地，提供各項服務與支援。', [
+            <div class="hotspot" id="spot-houzong" onclick="showInfo('後綜合大樓', '學校行政單位集中地，提供各項服務與支援。', [
                 {src: 'images/houzong_cook.jpg', detailSrc: 'images/houzong_cook_real.jpg', label: '烹飪教室', desc: '配有完善流理台、烤箱與廚具，家政課時整棟樓都會飄出誘人香氣。'},
                 {src: 'images/houzong_geology.jpg', detailSrc: 'images/houzong_geology_real.jpg', label: '地科教室', desc: '展示各類岩石礦物標本與天文觀測器材，帶領同學認識地球與宇宙。'},
                 {src: 'images/houzong_equipment.jpg', detailSrc: 'images/houzong_equipment_real.jpg', label: '設備組', desc: '管理全校教學視聽器材、實驗耗材與教室投影設備維護。'},
@@ -526,7 +515,6 @@
                 <span class="close-btn" onclick="hideInfo()">×</span>
 
                 <div class="info-section">
-                    <span id="modalTag" class="tag">區域介紹</span>
                     <h2 id="modalTitle" class="modal-title">地點名稱</h2>
                     <p id="modalBody" class="modal-body">詳細介紹內容...</p>
                 </div>
@@ -575,9 +563,8 @@
         window.addEventListener('load', tryLockLandscape);
 
         // 顯示第一層彈出視窗
-        function showInfo(title, tag, body, photos = []) {
+        function showInfo(title, body, photos = []) {
             document.getElementById('modalTitle').innerText = title;
-            document.getElementById('modalTag').innerText = tag;
             document.getElementById('modalBody').innerText = body;
 
             currentPhotoList = photos.filter(photo => {

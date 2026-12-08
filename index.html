@@ -428,19 +428,19 @@
 
             <!-- 綜合大樓（src 為第一層圓形圖，detailSrc 為第二層實體圖） -->
             <div class="hotspot" id="spot-zonghe" onclick="showInfo('綜合大樓', '這裡是各大社團活動與專科教室集中地，放學後超熱鬧！', [
-                {src: 'images/zonghe_litang.jpg', detailSrc: 'images/zonghe_litang_real.jpg', label: '禮堂', desc: '全校大型集會、演講比賽與社團成果發表的核心場地，舞台燈光與音響設備齊全。'},
-                {src: 'images/zonghe_badminton.jpg', detailSrc: 'images/zonghe_badminton_real.jpg', label: '羽球場', desc: '室內木質地板球場，風雨無阻皆可進行羽球課程與校隊日常訓練。'},
-                {src: 'images/zonghe_pingpong.jpg', detailSrc: 'images/zonghe_pingpong_real.jpg', label: '桌球場', desc: '設有多張標準比賽球桌，下課與午休時間常有同學在此切磋球技。'},
-                {src: 'images/zonghe_sports.jpg', detailSrc: 'images/zonghe_sports_real.jpg', label: '體育組辦公室', desc: '辦理體育器材借用、校隊事務與運動會報名相關業務的行政中心。'},
+                {src: 'images/zonghe_litang.jpg', detailSrc: 'images/zonghe_litang_real.jpg', label: '禮堂', desc: '「卓峙南疆，濱攬鯤洋~」'},
+                {src: 'images/zonghe_badminton.jpg', detailSrc: 'images/zonghe_badminton_real.jpg', label: '羽球場', desc: '這裡可以打羽球跟匹克球，體育課時會爆滿'},
+                {src: 'images/zonghe_pingpong.jpg', detailSrc: 'images/zonghe_pingpong_real.jpg', label: '桌球場', desc: '皮卡丘跑起來會變什麼？乒乓乒乓乒乓乒乓'},
+                {src: 'images/zonghe_sports.jpg', detailSrc: 'images/zonghe_sports_real.jpg', label: '體育組辦公室', desc: '在羽球場裡面的教室，裡面還有一把弓o(￣▽￣)ｄ'},
                 {src: 'images/zonghe_gym.jpg', detailSrc: 'images/zonghe_gym_real.jpg', label: '無', desc: ''}
             ])"></div>
 
             <!-- 科學大樓 -->
             <div class="hotspot" id="spot-science" onclick="showInfo('科學大樓', '包含物理、化學、生物實驗室，上分科實驗課必去的場所', [
-                {src: 'images/science_physics.jpg', detailSrc: 'images/science_physics_real.jpg', label: '物理實驗室', desc: '配備光學、力學與電磁學實驗儀器，讓同學透過動手操作驗證物理定律。'},
-                {src: 'images/science_green.jpg', detailSrc: 'images/science_green_real.jpg', label: '綠苑講堂', desc: '階梯式視聽演講廳，常用於科學講座、專題發表與跨班級聯合課程'},
-                {src: 'images/science_bio.jpg', detailSrc: 'images/science_bio_real.jpg', label: '生物實驗室', desc: '備有高倍率顯微鏡與豐富動植物標本，是探索微觀生命奧秘的基地'},
-                {src: 'images/science_kbook.jpg', detailSrc: 'images/science_kbook_real.jpg', label: 'K書中心', desc: '安靜明亮的自習空間，配有獨立座位與閱讀燈，段考前總是一位難求'},
+                {src: 'images/science_physics.jpg', detailSrc: 'images/science_physics_real.jpg', label: '物理實驗室', desc: '物理探究的上課地點，裡面有很多元老級器材'},
+                {src: 'images/science_green.jpg', detailSrc: 'images/science_green_real.jpg', label: '綠苑講堂', desc: '很多講座都在此舉行，但第一排通常沒人...'},
+                {src: 'images/science_bio.jpg', detailSrc: 'images/science_bio_real.jpg', label: '生物實驗室', desc: '提取奇異果DNA的地方'},
+                {src: 'images/science_kbook.jpg', detailSrc: 'images/science_kbook_real.jpg', label: 'K書中心', desc: '安靜明亮的自習空間，只有假日開放，可以來這裡狂卷!!!'},
                 {src: 'images/science_3d.jpg', detailSrc: 'images/science_3d_real.jpg', label: '3D自造實驗室', desc: '設有 3D 列印機與雷射切割機，支援同學將創意設計轉化為實體作品'}
             ])"></div>
 
@@ -461,8 +461,17 @@
                 {src: 'images/ziyuan_computer.jpg', detailSrc: 'images/ziyuan_computer_real.jpg', label: '電腦教室', desc: '配備電腦與專業軟體，進行程式設計、影音剪輯與資訊課程'},
                 {src: 'images/ziyuan_art.jpg', detailSrc: 'images/ziyuan_art_real.jpg', label: '美術教室', desc: '採光充足，提供同學藝術創作的空間'},
                 {src: 'images/ziyuan_music.jpg', detailSrc: 'images/ziyuan_music_real.jpg', label: '音樂教室', desc: '悠揚的歌聲常由此傳出，阿~勒路亞~'},
-                {src: 'images/ziyuan_health.JPG', detailSrc: 'images/ziyuan_health_real.jpg', label: '健康中心', desc: '提供傷病緊急處理，護理師超溫柔的嗚嗚嗚。'},
-                {src: 'images/ziyuan_swimming.jpg', detailSrc: 'images/ziyuan_swimming_real.jpg', label: '游泳池', desc: '有時候水很冰，下水都會起雞皮疙瘩･_･'}
+                {
+                    src: 'images/ziyuan_health.JPG', 
+                    detailImages: [
+                        'images/ziyuan_health_real_1.jpg', 
+                        'images/ziyuan_health_real_2.jpg',
+                        'images/ziyuan_health_real_3.jpg'
+                    ],
+                    label: '健康中心', 
+                    desc: '提供傷病緊急處理，護理師超溫柔的嗚嗚嗚。'
+                },
+                {src: 'images/ziyuan_swimming.jpg', detailSrc: 'images/ziyuan_swimming_real.jpg', label: '游泳池', desc: '有時候(大部分)水很冰，下水都會起雞皮疙瘩･_･'}
             ])"></div>
 
             <!-- 正誼樓 -->

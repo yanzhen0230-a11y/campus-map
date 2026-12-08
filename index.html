@@ -104,6 +104,7 @@
         #spot-guard     { top: 74%; left: 68%; width: 4%;  height: 6%;  }
         #spot-frontgate { top: 76%; left: 62%; width: 7%;  height: 5%;  }
         #spot-backgate  { top: 18%; left: 47%; width: 6%;  height: 5%;  }
+        #spot-pond      { top: 68%; left: 45%; width: 12%; height: 8%;  }
 
         /* 第一層彈出視窗 Modal */
         .modal {
@@ -426,7 +427,7 @@
         <div class="map-wrapper">
             <img src="campus-map.JPG" alt="校園手繪地圖" class="map-img">
 
-            <!-- 綜合大樓（src 為第一層圓形圖，detailSrc 為第二層實體圖） -->
+            <!-- 綜合大樓 -->
             <div class="hotspot" id="spot-zonghe" onclick="showInfo('綜合大樓', '這裡是各大社團活動與專科教室集中地，放學後超熱鬧！', [
                 {src: 'images/zonghe_litang.jpg', detailSrc: 'images/zonghe_litang_real.jpg', label: '禮堂', desc: '「卓峙南疆，濱攬鯤洋~」'},
                 {src: 'images/zonghe_badminton.jpg', detailSrc: 'images/zonghe_badminton_real.jpg', label: '羽球場', desc: '這裡可以打羽球跟匹克球，體育課時會爆滿'},
@@ -444,7 +445,7 @@
                 {src: 'images/science_3d.jpg', detailSrc: 'images/science_3d_real.jpg', label: '3D自造實驗室', desc: '設有 3D 列印機與雷射切割機，支援同學將創意設計轉化為實體作品'}
             ])"></div>
 
-            <!-- 資源大樓（圖書館第二層新增 5 張照片可左右滑動） -->
+            <!-- 資源大樓 -->
             <div class="hotspot" id="spot-ziyuan" onclick="showInfo('資源大樓', '提供學生學習資源諮商、輔導與資訊課程地點', [
                 {
                     src: 'images/ziyuan_library.jpg',
@@ -462,13 +463,13 @@
                 {src: 'images/ziyuan_art.jpg', detailSrc: 'images/ziyuan_art_real.jpg', label: '美術教室', desc: '採光充足，提供同學藝術創作的空間'},
                 {src: 'images/ziyuan_music.jpg', detailSrc: 'images/ziyuan_music_real.jpg', label: '音樂教室', desc: '悠揚的歌聲常由此傳出，阿~勒路亞~'},
                 {
-                    src: 'images/ziyuan_health.JPG', 
+                    src: 'images/ziyuan_health.JPG',
                     detailImages: [
-                        'images/ziyuan_health_real_1.jpg', 
+                        'images/ziyuan_health_real_1.jpg',
                         'images/ziyuan_health_real_2.jpg',
                         'images/ziyuan_health_real_3.jpg'
                     ],
-                    label: '健康中心', 
+                    label: '健康中心',
                     desc: '提供傷病緊急處理，護理師超溫柔的嗚嗚嗚。'
                 },
                 {src: 'images/ziyuan_swimming.jpg', detailSrc: 'images/ziyuan_swimming_real.jpg', label: '游泳池', desc: '有時候(大部分)水很冰，下水都會起雞皮疙瘩･_･'}
@@ -526,6 +527,17 @@
                 '後門',
                 ['images/backgate_real.jpg'],
                 '連接鄰近巷弄與周邊生活圈的出入口，放學後常是同學步行返家或前往附近覓食的常用路線。'
+            )"></div>
+
+            <!-- 魚池（直接開啟第二層，3 張照片可左右滑動） -->
+            <div class="hotspot" id="spot-pond" onclick="showDirectDetail(
+                '魚池',
+                [
+                    'images/pond_real_1.jpg',
+                    'images/pond_real_2.jpg',
+                    'images/pond_real_3.jpg'
+                ],
+                '校園裡的魚池造景，下課時常有同學來這裡看看魚、透透氣放鬆一下。'
             )"></div>
         </div>
 

@@ -120,13 +120,14 @@
 
         .modal-content {
             background-color: rgb(255, 255, 255);
-            padding: 28px;
+            padding: 0 28px 28px 28px;
             border-radius: 14px;
-            max-width: 680px;
-            width: 90%;
+            width: fit-content;
+            min-width: 260px;
+            max-width: min(680px, 90%);
             height: 320px;
             max-height: 88%;
-            overflow-y: auto;
+            overflow: hidden;
             position: relative;
             animation: popup 0.25s ease;
             box-shadow: 0 10px 25px rgba(0,0,0,0.3);
@@ -156,12 +157,35 @@
             color: #222;
         }
 
-        /* 建築物介紹區塊 */
+        /* 第一層上半部：滿版背景圖（30% 透明度）+ 建築物介紹 */
+        .modal-top-hero {
+            position: relative;
+            margin: 0 -28px 12px -28px;
+            padding: 28px 52px 18px 28px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .modal-top-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+        }
+
         .info-section {
+            position: relative;
+            z-index: 1;
             display: flex;
             flex-direction: column;
             gap: 8px;
-            margin-bottom: 12px;
         }
 
         .modal-title {
@@ -171,28 +195,29 @@
 
         .modal-body {
             line-height: 1.6;
-            color: #444;
+            color: #222;
             font-size: 0.98rem;
         }
 
-        /* 圓形圖片容器 */
+        /* 圓形圖片容器：依數量緊湊排列並置中 */
         .circle-gallery-container {
             display: flex;
-            justify-content: space-around;
+            justify-content: center;
             align-items: flex-start;
             flex-wrap: nowrap;
-            gap: 10px;
+            gap: 20px;
             padding-top: 14px;
             border-top: 1px solid #eee;
             overflow-x: auto;
+            flex-shrink: 0;
         }
 
         .circle-item {
             display: flex;
             flex-direction: column;
             align-items: center;
-            flex: 1 1 0;
-            min-width: 0;
+            flex: 0 0 auto;
+            width: 82px;
             cursor: pointer;
         }
 
@@ -231,7 +256,7 @@
             font-weight: bold;
         }
 
-        /* 第二層彈出視窗：寬度與高度與第一層完全一致 */
+        /* 第二層彈出視窗 */
         .detail-modal {
             display: none;
             position: absolute;
@@ -378,10 +403,14 @@
                 height: 240px;
             }
             .modal-content {
-                padding: 16px 20px;
+                padding: 0 20px 16px 20px;
+                min-width: 220px;
+            }
+            .modal-top-hero {
+                margin: 0 -20px 8px -20px;
+                padding: 16px 42px 10px 20px;
             }
             .info-section {
-                margin-bottom: 8px;
                 gap: 4px;
             }
             .modal-title {
@@ -392,6 +421,10 @@
             }
             .circle-gallery-container {
                 padding-top: 10px;
+                gap: 14px;
+            }
+            .circle-item {
+                width: 64px;
             }
             .circle-img {
                 width: 52px;
@@ -434,7 +467,7 @@
                 {src: 'images/zonghe_pingpong.jpg', detailSrc: 'images/zonghe_pingpong_real.jpg', label: '桌球場', desc: '皮卡丘跑起來會變什麼？乒乓乒乓乒乓乒乓'},
                 {src: 'images/zonghe_sports.jpg', detailSrc: 'images/zonghe_sports_real.jpg', label: '體育組辦公室', desc: '在羽球場裡面的教室，裡面還有一把弓o(￣▽￣)ｄ'},
                 {src: 'images/zonghe_gym.jpg', detailSrc: 'images/zonghe_gym_real.jpg', label: '無', desc: ''}
-            ])"></div>
+            ], 'images/zonghe_banner.jpg')"></div>
 
             <!-- 科學大樓 -->
             <div class="hotspot" id="spot-science" onclick="showInfo('科學大樓', '包含物理、化學、生物實驗室，上分科實驗課必去的場所', [
@@ -443,7 +476,7 @@
                 {src: 'images/science_bio.jpg', detailSrc: 'images/science_bio_real.jpg', label: '生物實驗室', desc: '提取奇異果DNA的地方'},
                 {src: 'images/science_kbook.jpg', detailSrc: 'images/science_kbook_real.jpg', label: 'K書中心', desc: '安靜明亮的自習空間，只有假日開放，可以來這裡狂卷!!!'},
                 {src: 'images/science_3d.jpg', detailSrc: 'images/science_3d_real.jpg', label: '3D自造實驗室', desc: '設有 3D 列印機與雷射切割機，支援同學將創意設計轉化為實體作品'}
-            ])"></div>
+            ], 'images/science_banner.jpg')"></div>
 
             <!-- 資源大樓 -->
             <div class="hotspot" id="spot-ziyuan" onclick="showInfo('資源大樓', '提供學生學習資源諮商、輔導與資訊課程地點', [
@@ -465,8 +498,8 @@
                     detailImages: [
                         'images/ziyuan_art_real_1.jpg',
                         'images/ziyuan_art_real_2.jpg',
-                        'images/ziyuan_art_real_3.jpg',
-                        ],
+                        'images/ziyuan_art_real_3.jpg'
+                    ],
                     label: '美術教室', 
                     desc: '採光充足，提供同學藝術創作的空間'
                 },
@@ -482,7 +515,7 @@
                     desc: '提供傷病緊急處理，護理師超溫柔的嗚嗚嗚。'
                 },
                 {src: 'images/ziyuan_swimming.jpg', detailSrc: 'images/ziyuan_swimming_real.JPG', label: '游泳池', desc: '有時候(大部分)水很冰，下水都會起雞皮疙瘩･_･'}
-            ])"></div>
+            ], 'images/ziyuan_banner.jpg')"></div>
 
             <!-- 正誼樓 -->
             <div class="hotspot" id="spot-zhengyi" onclick="showInfo('正誼樓', '主要教學大樓之一，是大家平時課堂學習的核心場所。', [
@@ -491,16 +524,13 @@
                 {src: 'images/zhengyi_general.jpg', detailSrc: 'images/zhengyi_general_real.jpg', label: '總務處', desc: '負責校園環境維護、設施修繕、場地借用與各項採購行政支援。'},
                 {src: 'images/zhengyi_counseling.jpg', detailSrc: 'images/zhengyi_counseling_real.jpg', label: '輔導室', desc: '提供生涯規劃諮詢、心理諮商與學習歷程指導，陪伴學生成長。'},
                 {src: 'images/zhengyi_security.jpg', detailSrc: 'images/zhengyi_security_real.jpg', label: '校安中心', desc: '全天候守護校園安全，協助處理突發事件、交通導護與失物招領。'}
-            ])"></div>
+            ], 'images/zhengyi_banner.jpg')"></div>
 
             <!-- 進德樓 -->
             <div class="hotspot" id="spot-jinde" onclick="showInfo('進德樓', '室內體育課、週會與大型全校集會活動的地點。', [
                 {src: 'images/jinde_canteen.jpg', detailSrc: 'images/jinde_canteen_real.jpg', label: '福利社', desc: '販售各式點心、飲料、文具與制服，下課十分鐘永遠擠滿人潮。'},
-                {src: 'images/jinde_office.jpg', detailSrc: 'images/jinde_office_real.jpg', label: '行政辦公室', desc: '各科教師與導師辦公空間，課餘時間常能看見同學排隊向老師請教問題。'},
-                {src: 'images/jinde_meeting.jpg', detailSrc: 'images/jinde_meeting_real.jpg', label: '會議室', desc: '舉辦校務會議、班聯會幹部討論與對外貴賓接待的重要場所。'},
-                {src: 'images/jinde_stage.jpg', detailSrc: 'images/jinde_stage_real.jpg', label: '舞台區', desc: '舉辦全校週會、頒獎典禮與班際歌唱比賽的主舞台。'},
-                {src: 'images/jinde_balcony.jpg', detailSrc: 'images/jinde_balcony_real.jpg', label: '看台區', desc: '居高臨下的觀眾席視野極佳，是觀賞室內球賽與集會活動的最佳位置。'}
-            ])"></div>
+                {src: 'images/jinde_office.jpg', detailSrc: 'images/jinde_office_real.jpg', label: '行政辦公室', desc: '各科教師與導師辦公空間，課餘時間常能看見同學排隊向老師請教問題。'}
+            ], 'images/jinde_banner.jpg')"></div>
 
             <!-- 後綜合大樓 -->
             <div class="hotspot" id="spot-houzong" onclick="showInfo('後綜合大樓', '學校行政單位集中地，提供各項服務與支援。', [
@@ -509,7 +539,7 @@
                 {src: 'images/houzong_equipment.jpg', detailSrc: 'images/houzong_equipment_real.jpg', label: '設備組', desc: '管理全校教學視聽器材、實驗耗材與教室投影設備維護。'},
                 {src: 'images/houzong_supplies.jpg', detailSrc: 'images/houzong_supplies_real.jpg', label: '器材室', desc: '存放各類活動道具、帳篷與實驗備品，支援校內大型活動運作。'},
                 {src: 'images/houzong_lab.jpg', detailSrc: 'images/houzong_lab_real.jpg', label: '實驗室', desc: '提供專題研究與科學展覽實驗使用的獨立空間，孕育無數科展佳作。'}
-            ])"></div>
+            ], 'images/houzong_banner.jpg')"></div>
 
             <!-- 警衛室（直接開啟第二層，5 張照片可左右滑） -->
             <div class="hotspot" id="spot-guard" onclick="showDirectDetail(
@@ -555,9 +585,13 @@
             <div class="modal-content" onclick="event.stopPropagation()">
                 <span class="close-btn" onclick="hideInfo()">×</span>
 
-                <div class="info-section">
-                    <h2 id="modalTitle" class="modal-title">地點名稱</h2>
-                    <p id="modalBody" class="modal-body">詳細介紹內容...</p>
+                <!-- 上半部滿版背景圖（透明度 30%）+ 標題與介紹 -->
+                <div class="modal-top-hero">
+                    <img id="modalTopBg" class="modal-top-bg" src="" alt="" style="display: none;">
+                    <div class="info-section">
+                        <h2 id="modalTitle" class="modal-title">地點名稱</h2>
+                        <p id="modalBody" class="modal-body">詳細介紹內容...</p>
+                    </div>
                 </div>
 
                 <div id="circleGallery" class="circle-gallery-container"></div>
@@ -604,9 +638,20 @@
         window.addEventListener('load', tryLockLandscape);
 
         // 顯示第一層彈出視窗
-        function showInfo(title, body, photos = []) {
+        function showInfo(title, body, photos = [], topImage = '') {
             document.getElementById('modalTitle').innerText = title;
             document.getElementById('modalBody').innerText = body;
+
+            // 設定上半部滿版背景圖（透明度 30%）
+            const topBg = document.getElementById('modalTopBg');
+            if (topImage && topImage.trim() !== '') {
+                topBg.src = topImage;
+                topBg.style.display = 'block';
+                topBg.onerror = () => { topBg.style.display = 'none'; };
+            } else {
+                topBg.removeAttribute('src');
+                topBg.style.display = 'none';
+            }
 
             currentPhotoList = photos.filter(photo => {
                 if (!photo || !photo.src) return false;

@@ -104,7 +104,7 @@
         #spot-guard     { top: 72%; left: 68%; width: 4%;  height: 6%;  }
         #spot-frontgate { top: 75%; left: 62%; width: 7%;  height: 5%;  }
         #spot-backgate  { top: 20%; left: 47%; width: 6%;  height: 5%;  }
-        #spot-pond      { top: 54%; left: 15%; width: 10%; height: 8%;  }
+        #spot-pond      { top: 54%; left: 15%; width: 10%; height: 7%;  }
 
         /* 第一層彈出視窗 Modal */
         .modal {
@@ -528,7 +528,12 @@
 
             <!-- 進德樓 -->
             <div class="hotspot" id="spot-jinde" onclick="showInfo('進德樓', '室內體育課、週會與大型全校集會活動的地點。', [
-                {src: 'images/jinde_canteen.jpg', detailSrc: 'images/jinde_canteen_real.jpg', label: '福利社', desc: '販售各式點心、飲料、文具與制服，下課十分鐘永遠擠滿人潮。'},
+                {src: 'images/jinde_canteen.jpg', 
+                detailImages: [
+                    'images/jinde_canteen_real_1.jpg', 
+                    'images/jinde_canteen_real_2.jpg', 
+                    'images/jinde_canteen_real_3.jpg',], 
+                    label: '福利社', desc: '販售各式點心、飲料、文具與制服，下課十分鐘永遠擠滿人潮。'},
                 {src: 'images/jinde_office.jpg', detailSrc: 'images/jinde_office_real.jpg', label: '行政辦公室', desc: '各科教師與導師辦公空間，課餘時間常能看見同學排隊向老師請教問題。'}
             ], 'images/jinde_banner.jpg')"></div>
 

@@ -462,6 +462,22 @@
                 -webkit-user-select: none;
                 user-select: none;
                 -webkit-user-drag: none;
+                /* 禁止 iPad Safari 長按圖片叫出系統選單 */
+            img {
+                -webkit-touch-callout: none !important;
+                -webkit-user-select: none !important;
+                user-select: none !important;
+                -webkit-user-drag: none !important;
+}
+
+/* 圖片彈出視窗也套用防護 */
+.detail-modal img,
+#detailModal img,
+#infoModal img {
+    -webkit-touch-callout: none !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
+}
 }
         }
     </style>

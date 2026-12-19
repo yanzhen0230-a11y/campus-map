@@ -875,6 +875,19 @@
                 hideInfo();
             }
         }
+        // 防止圖片右鍵下載
+        document.addEventListener('contextmenu', function(e) {
+        if (e.target.closest('img')) {
+            e.preventDefault();
+        }
+        });
+
+// 防止圖片拖曳
+document.addEventListener('dragstart', function(e) {
+    if (e.target.closest('img')) {
+        e.preventDefault();
+    }
+});
     </script>
 
 </body>

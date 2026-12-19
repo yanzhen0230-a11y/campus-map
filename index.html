@@ -458,7 +458,7 @@
     <div id="app-stage">
         <!-- 主地圖區 -->
         <div class="map-wrapper">
-            <img src="campus-map.JPG" alt="校園手繪地圖" class="map-img">
+            <img src="campus-map.JPG" alt="校園手繪地圖" class="map-img" fetchpriority="high" decoding="async">
 
             <!-- 綜合大樓 -->
             <div class="hotspot" id="spot-zonghe" onclick="showInfo('綜合大樓', '這裡是各大社團活動與專科教室集中地，放學後超熱鬧！', [
@@ -699,6 +699,8 @@
                 const img = document.createElement('img');
                 img.className = 'circle-img';
                 img.src = photo.src;
+                img.loading = 'lazy';
+                img.decoding = 'async';
                 img.alt = photo.label || `照片 ${index + 1}`;
 
                 const label = document.createElement('span');
@@ -739,6 +741,8 @@
             detailSlides.forEach((src, idx) => {
                 const img = document.createElement('img');
                 img.src = src;
+                img.loading = 'lazy';
+                img.decoding = 'async';
                 img.alt = `${altText} (${idx + 1}/${detailSlides.length})`;
                 track.appendChild(img);
 

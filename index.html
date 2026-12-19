@@ -456,6 +456,13 @@
                 user-select: none;
                 -webkit-user-drag: none;
             }
+            /* 防止平板長按圖片跳出選單 */
+            img {
+                -webkit-touch-callout: none;
+                -webkit-user-select: none;
+                user-select: none;
+                -webkit-user-drag: none;
+}
         }
     </style>
 </head>
@@ -888,6 +895,8 @@ document.addEventListener('dragstart', function(e) {
         e.preventDefault();
     }
 });
+
+
     </script>
 
 </body>
